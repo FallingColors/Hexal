@@ -117,7 +117,10 @@ public class PlayerLinkstoreEventHandler {
 	}
 	
 	private static void serverTick(ServerPlayer player) {
-		linkstores.get(player.getUUID()).checkLinks();
+		final var linkstore = linkstores.get(player.getUUID());
+		// Mohist can tick the player once more after PlayerLoggedOutEvent.
+		if (linkstore != null)
+			linkstore.checkLinks();
 	}
 	
 	@OnlyIn(Dist.CLIENT)
